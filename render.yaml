@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: asfalt-kivilcimi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    # Skorların yeniden başlatmada silinmemesi için ücretli plan + Disk ekleyip
+    # DATA_DIR=/var/data ortam değişkenini tanımlayın (README'ye bakın).
