@@ -91,8 +91,8 @@ wss.on('connection', ws => {
     if (!m || typeof m.t !== 'string') return;
     const r = c.room;
     switch (m.t) {
-      case 'hello': c.tok = clean(m.tok, 64); c.nick = clean(m.nick, 14) || 'Pilot'; c.ci = [0, 1, 2, 3].includes(m.ci) ? m.ci : 0; break;
-      case 'me': c.nick = clean(m.nick, 14) || 'Pilot'; c.ci = [0, 1, 2, 3].includes(m.ci) ? m.ci : 0;
+      case 'hello': c.tok = clean(m.tok, 64); c.nick = clean(m.nick, 14) || 'Pilot'; c.ci = [0, 1, 2, 3, 4, 5].includes(m.ci) ? m.ci : 0; break;
+      case 'me': c.nick = clean(m.nick, 14) || 'Pilot'; c.ci = [0, 1, 2, 3, 4, 5].includes(m.ci) ? m.ci : 0;
         if (r && !c.racing) bcast(r, { t: 'room', room: roomInfo(r) }); break;
       case 'list': send(c, { t: 'rooms', rooms: roomList() }); break;
       case 'create': { const room = { code: genCode(), host: c.id, state: 'lobby', players: new Map(), timer: null };
